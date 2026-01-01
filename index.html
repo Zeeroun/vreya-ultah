@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Vreya 💖</title>
+
+<style>
+body {
+  margin: 0;
+  background: black;
+  color: white;
+  font-family: 'Courier New', monospace;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.container {
+  text-align: center;
+  padding: 25px;
+}
+
+.stickers {
+  font-size: 50px;
+  margin-bottom: 20px;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+  100% { transform: translateY(0); }
+}
+
+#text {
+  font-size: 30px;
+  min-height: 140px;
+  margin-bottom: 25px;
+}
+
+button {
+  font-size: 22px;
+  padding: 16px 45px;
+  border: none;
+  border-radius: 18px;
+  background: #ffb6c1;
+  color: black;
+  cursor: pointer;
+  box-shadow: 0 0 20px pink;
+}
+
+button:active {
+  transform: scale(0.95);
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <div class="stickers">🧸🎂💖✨</div>
+  <div id="text"></div>
+  <button onclick="nextText()">Lanjut 💕</button>
+</div>
+
+<audio id="music" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+</audio>
+
+<script>
+const texts = [
+  "Hai Vreya 🤏 ini shiro🦭",
+  "Hari ini hari spesial kamu 🎂✨",
+  "Selamat ulang tahun yaa 🥳🎉",
+  "Semoga kamu selalu bahagia 😊",
+  "Sehat terus, panjang umur 💕",
+  "Dan semoga semua mimpi kamu tercapai ✨",
+  "Jangan lupa senyum hari ini ya 💖"
+];
+
+let index = 0;
+let charIndex = 0;
+const speed = 55;
+const textDiv = document.getElementById("text");
+const music = document.getElementById("music");
+
+function typeText() {
+  if (charIndex < texts[index].length) {
+    textDiv.innerHTML += texts[index].charAt(charIndex);
+    charIndex++;
+    setTimeout(typeText, speed);
+  }
+}
+
+function nextText() {
+  if (index === 0) music.play();
+  index++;
+  if (index < texts.length) {
+    textDiv.innerHTML = "";
+    charIndex = 0;
+    typeText();
+  }
+}
+
+typeText();
+</script>
+
+</body>
+</html>
